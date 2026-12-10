@@ -109,6 +109,32 @@ a:focus-visible{outline-color:var(--ac) !important}
 @media (max-width:960px){.wrap{padding:0 20px 64px !important}.mast,.tick{margin:0 -20px;padding-left:20px !important;padding-right:20px !important}.hero{grid-template-columns:1fr;gap:40px;padding:40px 0 48px}.tick .fine{display:none}}
 @media (max-width:420px){.hero h1{font-size:44px !important}}
 </style>
+<style id="hub-creative">
+/* Creative pass (2026-12-10): studio backdrop, slash marks, live dot, moving games rail, entrances. */
+html body{background:radial-gradient(1100px 560px at 88% -8%,rgba(228,0,43,.20),transparent 62%),radial-gradient(900px 520px at -8% 4%,rgba(46,104,214,.28),transparent 60%),repeating-linear-gradient(115deg,rgba(255,255,255,.022) 0 2px,transparent 2px 26px),#0a1a33 !important;background-attachment:fixed !important}
+.mast{border-bottom:0 !important;background:linear-gradient(90deg,var(--ac),rgba(228,0,43,0) 70%) left bottom/100% 2px no-repeat}
+h1{animation:hin .55s cubic-bezier(.2,.8,.2,1) both;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+@keyframes hin{from{opacity:0;transform:translateX(-28px) skewX(-8deg)}to{opacity:1;transform:none}}
+section.block h2::before,.sh h2::before{content:"";display:inline-block;width:.42em;height:.7em;margin-right:.34em;background:var(--ac);transform:skewX(-18deg)}
+section.hero:not(:has(.panel)) h1{color:var(--ac) !important}section.hero:not(:has(.panel)) h1::first-line{color:var(--tx)}
+.kick::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 0 rgba(228,0,43,.7);animation:pulse 1.8s infinite}
+@keyframes pulse{to{box-shadow:0 0 0 10px rgba(228,0,43,0)}}
+.panel li{animation:rin .45s cubic-bezier(.2,.8,.2,1) both}
+.panel li:nth-child(2){animation-delay:.06s}.panel li:nth-child(3){animation-delay:.12s}.panel li:nth-child(4){animation-delay:.18s}.panel li:nth-child(5){animation-delay:.24s}.panel li:nth-child(n+6){animation-delay:.3s}
+@keyframes rin{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.panel li:hover{background:var(--pn2)}
+.rail{margin:0 -32px;border-bottom:1px solid var(--ln);background:rgba(13,33,66,.7);overflow:hidden;height:44px;display:flex;align-items:center;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.rail:empty{display:none}
+.rail .trk{display:flex;flex:0 0 auto;animation:roll 48s linear infinite}
+.rail:hover .trk{animation-play-state:paused}
+@keyframes roll{to{transform:translateX(-50%)}}
+.rail .g{display:flex;align-items:center;gap:10px;padding:0 22px;border-right:1px solid var(--ln);white-space:nowrap;font:700 16px var(--cond);letter-spacing:.03em}
+.rail .g small{font:600 14px var(--cond);color:var(--mu);letter-spacing:.04em}
+.rail .g img{width:18px;height:18px;object-fit:contain}.rail .g i{font-style:normal;color:var(--mu)}
+.board,.sports a{border-top:0 !important;background:linear-gradient(90deg,var(--ac) 0 96px,var(--ln) 96px) top/100% 4px no-repeat,linear-gradient(112deg,var(--pn) 70%,transparent 70.2%),repeating-linear-gradient(-58deg,rgba(255,255,255,.06) 0 3px,transparent 3px 11px),var(--pn2) !important}
+@media (max-width:960px){.rail{margin:0 -20px}}
+@media (prefers-reduced-motion:reduce){*{animation:none !important}}
+</style>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "79292da933cb47e39e5d5f6253d683f2"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
 <body>
@@ -122,6 +148,7 @@ a:focus-visible{outline-color:var(--ac) !important}
     <nav aria-label="Site"><a href="https://hightowermodels.com/" aria-current="page">Home</a><a href="https://nhl.hightowermodels.com/">NHL</a><a href="https://epl.hightowermodels.com/">EPL</a><a href="https://cbb.hightowermodels.com/">CBB</a><a href="about.html">How it works</a><a href="https://x.com/mavhightower">@MavHightower</a></nav>
   </header>
   <div class="tick" aria-label="Season records"><span class="lab">Best bets</span><span class="it" data-rec="nhl">NHL <b>—</b></span><span class="it" data-rec="epl">EPL <b>—</b></span><span class="it" data-rec="cbb">CBB <b>—</b></span><span class="fine">Every pick graded the next morning</span></div>
+  <div class="rail" id="rail" aria-hidden="true"></div>
   <section class="hero">
     <div>
       <div class="kick" id="kick">Tonight on the board</div>
@@ -177,6 +204,9 @@ a:focus-visible{outline-color:var(--ac) !important}
         li.querySelector(".edge").textContent = p.kind === "bet" ? "Best bet" : (typeof p.edgePct === "number" ? `+${p.edgePct.toFixed(1)}%` : "Lean");
         ul.append(li);
       }
+      { const lg = (a) => (b.teams && b.teams[a] && b.teams[a].logo || `./logos/${a}.png`).replace(/^\.\//, s.host);
+        const one = games.map((g) => `<span class="g"><small>${t(g.startUtc)}</small><img alt="" src="${lg(g.away.abbr)}">${g.away.abbr}<i>@</i><img alt="" src="${lg(g.home.abbr)}">${g.home.abbr}</span>`).join("");
+        if (one) document.getElementById("rail").innerHTML = `<div class="trk">${one}${one}</div>`; }
       if (!picked.length) ul.innerHTML = `<li class="empty">${games.length ? "No model picks on tonight's board." : "No NHL games tonight."}</li>`;
       if (b.generatedAt) document.getElementById("upd").textContent = "Updated " + new Date(b.generatedAt).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/New_York" }) + " ET";
     }
