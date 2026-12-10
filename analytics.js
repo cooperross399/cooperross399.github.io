@@ -1,4 +1,4 @@
-// Cloudflare Web Analytics for maverickhightower.com and the NHL, EPL and CBB sites.
+// Cloudflare Web Analytics for hightowermodels.com and the NHL, EPL and CBB sites.
 // The site tag below is public (Cloudflare puts it in every visitor's page). It lives
 // here, in the hub, so the lab repositories keep their strict no-32-hex-string scan.
 (function () {
