@@ -1,12 +1,12 @@
 {
  "repo": "cooperross399/betting-lab-shared",
- "tag": "v29",
+ "tag": "v30",
  "source": {
   "lib/sports.js": "web/lib/sports.js",
   "lib/format.js": "web/lib/format.js"
  },
  "files": {
-  "lib/sports.js": "8eb246194d805d2040d69cfed7e8554ba702b9139dcdcd9ed9c254378c657576",
+  "lib/sports.js": "eb02341b75c7c03a9e6504484bb2bc57d25ee21937295b371b33e2c1e6f7d6a4",
   "lib/format.js": "179f294bc78370d06487f6b2d5fd93e30e198208c4a6c6ce51fb97208975576a"
  }
 }
