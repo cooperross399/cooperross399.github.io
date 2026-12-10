@@ -1,6 +1,6 @@
 {
  "repo": "cooperross399/betting-lab-shared",
- "tag": "v28",
+ "tag": "v29",
  "source": {
   "lib/sports.js": "web/lib/sports.js",
   "lib/format.js": "web/lib/format.js"
