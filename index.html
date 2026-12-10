@@ -83,7 +83,7 @@ a:focus-visible{outline-color:#3b82f6 !important}
 </div>
 <script type="module">
   import { SPORTS, hubLine } from "./lib/sports.js";
-  const local = !/(hightowermodels|maverickhightower)\.com$/.test(location.hostname);
+  const local = !/hightowermodels\.com$/.test(location.hostname);
   const get = async (url) => { try { const r = await fetch(url, { cache: "no-store" }); return r.ok ? r.json() : null; } catch { return null; } };
   for (const a of document.querySelectorAll("[data-sport]")) {
     const k = a.dataset.sport, s = SPORTS[k];
